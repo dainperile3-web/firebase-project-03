@@ -1,0 +1,813 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aurelia Botanicals — Artisanal Botanical Shampoo Collection</title>
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <style>
+      :root {
+        --brand-primary: #0a5c53;
+        --brand-dark: #063c36;
+        --brand-accent: #14b8a6;
+        --brand-accent-light: #f0fdfa;
+        --warm-cream: #fbf9f4;
+        --text-main: #1e293b;
+        --font-heading: 'Playfair Display', serif;
+        --font-body: 'Plus Jakarta Sans', sans-serif;
+      }
+
+      body {
+        font-family: var(--font-body);
+        color: var(--text-main);
+        background-color: #f5f8f5;
+        /* Mapormang Botanical Background with Leaf Accents & Gradients */
+        background-image: 
+          radial-gradient(circle at 8% 12%, rgba(20, 184, 166, 0.05) 0%, transparent 35%),
+          radial-gradient(circle at 92% 78%, rgba(10, 92, 83, 0.05) 0%, transparent 40%),
+          radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.4) 0%, transparent 100%),
+          linear-gradient(rgba(245, 248, 245, 0.95), rgba(245, 248, 245, 0.95)),
+          repeating-linear-gradient(45deg, rgba(10, 92, 83, 0.01) 0px, rgba(10, 92, 83, 0.01) 2px, transparent 2px, transparent 12px);
+        background-attachment: fixed;
+        scroll-behavior: smooth;
+      }
+
+      h1, h2, h3, .brand-font {
+        font-family: var(--font-heading);
+      }
+
+      /* Navbar */
+      .custom-nav {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        border-bottom: 2px solid rgba(10, 92, 83, 0.1);
+        box-shadow: 0 4px 20px rgba(10, 92, 83, 0.04);
+        transition: all 0.3s ease;
+      }
+
+      .brand-logo-icon {
+        background: linear-gradient(135deg, #0d9488, #0a5c53);
+        color: white;
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(10, 92, 83, 0.15);
+      }
+
+      /* Hero Banner */
+      .hero-banner {
+        background: linear-gradient(135deg, #042421 0%, #0a5c53 45%, #115e59 70%, #0f766e 100%),
+                    radial-gradient(circle at 80% 20%, rgba(20, 184, 166, 0.2) 0%, transparent 60%);
+        position: relative;
+        overflow: hidden;
+        border-bottom: 5px solid var(--brand-accent);
+      }
+
+      .hero-banner::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+        background-size: 24px 24px;
+        opacity: 0.6;
+      }
+
+      .hero-card {
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 24px;
+        box-shadow: 0 20px 40px rgba(4, 36, 33, 0.18);
+      }
+
+      /* Products Section */
+      #products {
+        position: relative;
+      }
+
+      /* Cards & Hover Effects */
+      .product-card {
+        border: 1px solid rgba(10, 92, 83, 0.08);
+        border-radius: 22px;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        background: white;
+        box-shadow: 0 8px 24px rgba(10, 92, 83, 0.04);
+      }
+
+      .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 18px 36px rgba(10, 92, 83, 0.12);
+        border-color: rgba(20, 184, 166, 0.4);
+      }
+
+      .product-img-wrapper {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px;
+        aspect-ratio: 1 / 1;
+        background-color: #f3f6f4;
+      }
+
+      .product-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .product-card:hover .product-img-wrapper img {
+        transform: scale(1.06);
+      }
+
+      .price-tag {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--brand-primary);
+        background-color: var(--brand-accent-light);
+        padding: 6px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(20, 184, 166, 0.15);
+      }
+
+      /* Buttons */
+      .btn-brand-primary {
+        background-color: var(--brand-primary);
+        color: white;
+        border: none;
+        font-weight: 600;
+        padding: 10px 24px;
+        border-radius: 30px;
+        transition: all 0.2s ease;
+      }
+
+      .btn-brand-primary:hover {
+        background-color: var(--brand-dark);
+        transform: translateY(-2px);
+        color: white;
+        box-shadow: 0 6px 16px rgba(10, 92, 83, 0.25);
+      }
+
+      .btn-brand-outline {
+        border: 2px solid var(--brand-primary);
+        color: var(--brand-primary);
+        background: transparent;
+        font-weight: 600;
+        padding: 9px 22px;
+        border-radius: 30px;
+        transition: all 0.2s ease;
+      }
+
+      .btn-brand-outline:hover {
+        background-color: var(--brand-primary);
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      .filter-btn {
+        font-weight: 600;
+        border: 1px solid rgba(10, 92, 83, 0.15);
+        background-color: white;
+        color: var(--brand-primary);
+        transition: all 0.2s ease;
+      }
+
+      .filter-btn:hover, .filter-btn.active {
+        background-color: var(--brand-primary) !important;
+        border-color: var(--brand-primary) !important;
+        color: white !important;
+        box-shadow: 0 4px 12px rgba(10, 92, 83, 0.15);
+      }
+
+      /* Purpose Section Cards */
+      .purpose-card {
+        background: white;
+        border-radius: 24px;
+        border: 1px solid rgba(10, 92, 83, 0.05);
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 24px rgba(10, 92, 83, 0.03);
+      }
+
+      .purpose-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 32px rgba(10, 92, 83, 0.08);
+      }
+
+      /* Badges */
+      .badge-premium {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 6px 12px;
+        border-radius: 30px;
+      }
+
+      .badge-tag {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: white;
+        border-radius: 50px;
+        padding: 6px 16px;
+        font-weight: 600;
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top custom-nav py-3">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark" href="#">
+          <span class="brand-logo-icon">
+            <i class="bi bi-droplet-half fs-5"></i>
+          </span>
+          <span class="fs-4 brand-font" style="color: var(--brand-primary); letter-spacing: -0.5px;">Aurelia Botanicals</span>
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3 my-3 my-lg-0">
+            <li class="nav-item"><a class="nav-link fw-semibold text-dark px-2" href="#overview">Overview</a></li>
+            <li class="nav-item"><a class="nav-link fw-semibold text-dark px-2" href="#mission-vision">Mission &amp; Vision</a></li>
+            <li class="nav-item"><a class="nav-link fw-semibold text-dark px-2" href="#products">Products</a></li>
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+              <a class="btn btn-brand-primary px-4" href="#contact">Contact Us</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="overview" class="hero-banner text-white py-5 py-lg-6">
+      <div class="container py-4 py-lg-5">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <span class="badge badge-tag mb-3">
+              <i class="bi bi-sparkles me-1 text-warning"></i> Botanical Shampoo Collection &amp; Scalp Care
+            </span>
+            <h1 class="display-3 fw-bold lh-sm mb-3">
+              Balanced Scalp Care &amp; Daily Hair Vitality
+            </h1>
+            <p class="lead text-white-50 mb-4 fs-5" style="max-width: 600px;">
+              Explore our curated lineup of gentle shampoo formulations crafted for deep hydration, refreshing scalp clarity, and resilient strand strength—designed for everyday hair rituals.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#products" class="btn btn-light btn-lg fw-semibold px-4 py-2 rounded-pill shadow-sm" style="color: var(--brand-primary);">
+                Explore Shampoos <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+              <a href="#contact" class="btn btn-outline-light btn-lg fw-semibold px-4 py-2 rounded-pill">
+                Ask About Formulas
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card hero-card text-dark p-4 border-0">
+              <div class="card-body p-2">
+                <span class="badge bg-success bg-opacity-10 text-success mb-2 px-3 py-2 rounded-pill fw-semibold">
+                  <i class="bi bi-patch-check-fill me-1"></i> Pure &amp; Lab-Tested
+                </span>
+                <h2 class="h3 fw-bold mb-3 brand-font">Formulation Standard</h2>
+                <p class="text-secondary small mb-4">
+                  Every shampoo batch is pH-balanced, sulfate-free on core daily blends, and tailored to specific scalp and hair needs.
+                </p>
+                <div class="row g-3 text-center">
+                  <div class="col-4">
+                    <div class="p-3 rounded-4 bg-light border border-white">
+                      <div class="fs-4 fw-bold" style="color: var(--brand-primary);">pH 5.5</div>
+                      <div class="small text-secondary" style="font-size: 0.75rem;">Scalp Friendly</div>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="p-3 rounded-4 bg-light border border-white">
+                      <div class="fs-4 fw-bold" style="color: var(--brand-primary);">5 Blends</div>
+                      <div class="small text-secondary" style="font-size: 0.75rem;">Targeted Care</div>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="p-3 rounded-4 bg-light border border-white">
+                      <div class="fs-4 fw-bold" style="color: var(--brand-primary);">100%</div>
+                      <div class="small text-secondary" style="font-size: 0.75rem;">Cruelty-Free</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mission & Vision Section -->
+    <section id="mission-vision" class="py-5">
+      <div class="container py-4">
+        <div class="text-center max-w-2xl mx-auto mb-5">
+          <span class="fw-bold text-uppercase small tracking-wider" style="color: var(--brand-accent); font-size: 0.85rem;">OUR PURPOSE</span>
+          <h2 class="display-5 fw-bold mt-1 mb-2">Our Mission &amp; Vision</h2>
+          <div class="mx-auto bg-teal bg-opacity-20 rounded-pill" style="width: 60px; height: 4px; background-color: var(--brand-primary);"></div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="purpose-card h-100 p-4 p-lg-5">
+              <div class="icon-badge bg-success bg-opacity-10 mb-4 d-inline-flex align-items-center justify-content-center" style="width: 56px; height: 56px; border-radius: 16px; color: var(--brand-primary);">
+                <i class="bi bi-bullseye fs-3"></i>
+              </div>
+              <h3 class="h3 fw-bold mb-3 brand-font">Our Mission</h3>
+              <p class="text-secondary mb-4 leading-relaxed">
+                To formulate gentle, effective shampoos that cleanse without stripping, nourish the scalp barrier, and restore soft, manageable hair for everyday confidence.
+              </p>
+              <ul class="list-unstyled text-secondary small mb-0 vstack gap-3">
+                <li class="d-flex align-items-start gap-2">
+                  <i class="bi bi-check-circle-fill fs-5" style="color: var(--brand-primary);"></i>
+                  <span>Prioritize soothing botanicals and transparent key ingredient notes.</span>
+                </li>
+                <li class="d-flex align-items-start gap-2">
+                  <i class="bi bi-check-circle-fill fs-5" style="color: var(--brand-primary);"></i>
+                  <span>Match specific hair textures and scalp conditions with clear guidance.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="purpose-card h-100 p-4 p-lg-5">
+              <div class="icon-badge bg-info bg-opacity-10 mb-4 d-inline-flex align-items-center justify-content-center" style="width: 56px; height: 56px; border-radius: 16px; color: #0284c7;">
+                <i class="bi bi-eye-fill fs-3"></i>
+              </div>
+              <h3 class="h3 fw-bold mb-3 brand-font">Our Vision</h3>
+              <p class="text-secondary mb-4 leading-relaxed">
+                To set a trusted standard in everyday hair care where healthy scalp vitality, refined sensory rituals, and sustainable packaging come together seamlessly.
+              </p>
+              <ul class="list-unstyled text-secondary small mb-0 vstack gap-3">
+                <li class="d-flex align-items-start gap-2">
+                  <i class="bi bi-check-circle-fill fs-5 text-info"></i>
+                  <span>Make salon-inspired scalp care simple and accessible at home.</span>
+                </li>
+                <li class="d-flex align-items-start gap-2">
+                  <i class="bi bi-check-circle-fill fs-5 text-info"></i>
+                  <span>Continuously refine formulas using modern cosmetic science.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Gallery Grid Section (EXACTLY 5 PRODUCTS) -->
+    <section id="products" class="py-5 border-top border-bottom">
+      <div class="container py-4">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end mb-5 gap-3">
+          <div>
+            <span class="fw-bold text-uppercase small" style="color: var(--brand-primary);">SIGNATURE COLLECTION</span>
+            <h2 class="display-5 fw-bold mt-1 mb-2">Our Shampoo Lineup</h2>
+            <p class="text-secondary mb-0">
+              Filter by hair and scalp need, inspect full formulation notes, or request product availability.
+            </p>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2" role="group" id="productFilterGroup">
+            <button type="button" class="btn btn-sm rounded-pill px-4 py-2 filter-btn active" data-filter="all">All</button>
+            <button type="button" class="btn btn-sm rounded-pill px-4 py-2 filter-btn" data-filter="Hydrating & Moisture">Hydrating &amp; Moisture</button>
+            <button type="button" class="btn btn-sm rounded-pill px-4 py-2 filter-btn" data-filter="Clarifying & Scalp">Clarifying &amp; Scalp</button>
+            <button type="button" class="btn btn-sm rounded-pill px-4 py-2 filter-btn" data-filter="Strengthening & Repair">Strengthening &amp; Repair</button>
+          </div>
+        </div>
+
+        <!-- 5 Products Center-Aligned Grid -->
+        <div class="row g-4 justify-content-center" id="shampooGrid"></div>
+      </div>
+    </section>
+
+    <!-- Quick View Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+          <div class="modal-header border-bottom-0 pb-0 px-4 pt-4">
+            <span class="badge badge-premium bg-success bg-opacity-10" id="modalCategoryBadge" style="color: var(--brand-primary); font-weight: 700;">
+              Category
+            </span>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body px-4 pb-4 pt-2">
+            <div class="row g-4 align-items-center">
+              <div class="col-md-5">
+                <div class="product-img-wrapper rounded-4 shadow-sm">
+                  <img src="" id="modalImage" alt="Shampoo Product" class="img-fluid rounded-4">
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-3 px-1">
+                  <span class="text-secondary small fw-bold" id="modalVolume">300 mL</span>
+                  <span class="price-tag" id="modalPrice">₱480</span>
+                </div>
+              </div>
+              <div class="col-md-7">
+                <h3 class="h3 fw-bold mb-2 brand-font" id="productModalLabel">Shampoo Title</h3>
+                <p class="text-secondary small mb-3" id="modalDescription">Description</p>
+
+                <div class="bg-light rounded-3 p-3 mb-3 border border-opacity-10 border-success">
+                  <div class="small fw-bold text-dark mb-1">
+                    <i class="bi bi-flower1 me-1" style="color: var(--brand-primary);"></i> Scent &amp; Key Notes
+                  </div>
+                  <div class="small text-secondary" id="modalNotes">Notes</div>
+                </div>
+
+                <div class="small text-secondary mb-4">
+                  <strong class="text-dark">Best For:</strong> <span id="modalBestFor">Hair type</span>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" class="btn btn-brand-primary rounded-pill px-4 fw-semibold" id="modalOrderInquiryBtn">
+                    <i class="bi bi-bag-check me-2"></i>Select for Inquiry
+                  </button>
+                  <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">
+                    Close
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact & Inquiry Section -->
+    <section id="contact" class="py-5">
+      <div class="container py-4">
+        <div class="text-center max-w-2xl mx-auto mb-5">
+          <span class="fw-bold text-uppercase small" style="color: var(--brand-accent);">GET IN TOUCH</span>
+          <h2 class="display-5 fw-bold mt-1 mb-2">Contact &amp; Inquiries</h2>
+          <div class="mx-auto bg-teal bg-opacity-20 rounded-pill" style="width: 60px; height: 4px; background-color: var(--brand-primary);"></div>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5">
+            <div class="card h-100 border-0 shadow-sm rounded-4 bg-white p-4 p-md-5 d-flex flex-column justify-content-between gap-4">
+              <div>
+                <h3 class="h4 fw-bold mb-4 brand-font" style="color: var(--brand-primary);">Contact Information</h3>
+
+                <div class="d-flex align-items-start mb-4">
+                  <div class="icon-badge bg-success bg-opacity-10 text-success me-3 p-3 rounded-3">
+                    <i class="bi bi-telephone-fill fs-5"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold">Contact Numbers</div>
+                    <div class="text-secondary small">Main Line: (02) 8555-0148</div>
+                    <div class="text-secondary small">Mobile / SMS: +63 917 555 0192</div>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-start mb-4">
+                  <div class="icon-badge bg-success bg-opacity-10 text-success me-3 p-3 rounded-3">
+                    <i class="bi bi-envelope-fill fs-5"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold">Email Address</div>
+                    <a href="mailto:hello@aureliabotanicals.com" class="text-decoration-none small d-block" style="color: var(--brand-primary);">
+                      hello@aureliabotanicals.com
+                    </a>
+                    <a href="mailto:support@aureliabotanicals.com" class="text-decoration-none text-secondary small d-block">
+                      support@aureliabotanicals.com
+                    </a>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-start mb-4">
+                  <div class="icon-badge bg-success bg-opacity-10 text-success me-3 p-3 rounded-3">
+                    <i class="bi bi-geo-alt-fill fs-5"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold">Physical Address</div>
+                    <div class="text-secondary small">
+                      245 Mabini Avenue, Suite 3B<br />
+                      San Lorenzo District, City Center
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-start">
+                  <div class="icon-badge bg-success bg-opacity-10 text-success me-3 p-3 rounded-3">
+                    <i class="bi bi-clock-fill fs-5"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold">Office Hours</div>
+                    <div class="text-secondary small">Monday – Friday: 8:00 AM – 5:00 PM</div>
+                    <div class="text-secondary small">Saturday: 9:00 AM – 1:00 PM</div>
+                    <div class="text-secondary small">Sunday: Closed</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="card h-100 border-0 shadow-sm rounded-4 bg-white p-4 p-md-5">
+              <h3 class="h4 fw-bold mb-2 brand-font" style="color: var(--brand-primary);">Send Us an Inquiry</h3>
+              <p class="text-secondary small mb-4">
+                Fill out the form below and our team will get back to you promptly.
+              </p>
+
+              <form id="inquiryForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="fullName" class="form-label fw-semibold text-secondary small">Full Name *</label>
+                    <input type="text" class="form-control form-control-lg rounded-3" id="fullName" name="fullName" placeholder="Alex Santos" required />
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="emailAddress" class="form-label fw-semibold text-secondary small">Email Address *</label>
+                    <input type="email" class="form-control form-control-lg rounded-3" id="emailAddress" name="emailAddress" placeholder="alex.santos@example.com" required />
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="phoneNumber" class="form-label fw-semibold text-secondary small">Phone Number (Optional)</label>
+                    <input type="tel" class="form-control form-control-lg rounded-3" id="phoneNumber" name="phoneNumber" placeholder="+63 912 345 6789" />
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="inquiryTopic" class="form-label fw-semibold text-secondary small">Topic *</label>
+                    <select class="form-select form-select-lg rounded-3" id="inquiryTopic" name="inquiryTopic" required>
+                      <option value="" selected disabled>Choose a topic...</option>
+                      <option value="Shampoo Product Inquiry">Shampoo Product Inquiry</option>
+                      <option value="Hair & Scalp Recommendation">Hair &amp; Scalp Recommendation</option>
+                      <option value="Wholesale & Stockists">Wholesale &amp; Stockists</option>
+                      <option value="Customer Support">Customer Support</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="messageBody" class="form-label fw-semibold text-secondary small">Message *</label>
+                    <textarea class="form-control rounded-3" id="messageBody" name="messageBody" rows="4" placeholder="Tell us about your hair type, preferred shampoo, or order question..." required></textarea>
+                  </div>
+
+                  <div class="col-12 pt-2">
+                    <button type="submit" class="btn btn-brand-primary btn-lg w-100 rounded-pill">
+                      <i class="bi bi-send-fill me-2"></i>Submit Inquiry
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white-50 py-5 mt-5">
+      <div class="container text-center">
+        <div class="mb-3">
+          <h4 class="brand-font text-white fw-bold mb-1">Aurelia Botanicals</h4>
+          <p class="small text-muted">Pure Botanical Science for Everyday Hair Wellness</p>
+        </div>
+        <div class="d-flex justify-content-center gap-4 mb-4 small">
+          <a href="#overview" class="text-white-50 text-decoration-none hover-white">Overview</a>
+          <a href="#mission-vision" class="text-white-50 text-decoration-none hover-white">Mission &amp; Vision</a>
+          <a href="#products" class="text-white-50 text-decoration-none hover-white">Products</a>
+          <a href="#contact" class="text-white-50 text-decoration-none hover-white">Contact</a>
+        </div>
+        <hr class="border-secondary opacity-25">
+        <div class="small mt-3">&copy; <span id="currentYear"></span> Aurelia Botanicals. All rights reserved.</div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // EXACTLY 5 PRODUCTS - High-Resolution Stable Unsplash Product Photography Links
+      const shampoos = [
+        {
+          id: 'oat-honey-silk',
+          name: 'Colloidal Oat & Honey Veil Shampoo',
+          category: 'Hydrating & Moisture',
+          badgeText: 'Sulfate-Free',
+          badgeClass: 'bg-info text-dark',
+          image: 'https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=600&q=80',
+          notes: 'Colloidal oat extract, acacia honey, warm vanilla bean & bergamot',
+          bestFor: 'Color-treated, wavy, or daily-washed hair',
+          volume: '300 mL',
+          price: '₱490',
+          description: 'A gentle low-foam cleanse that cushions delicate cuticles, preserves color vibrancy, and helps lock in lasting softness.'
+        },
+        {
+          id: 'rosemary-mint-reset',
+          name: 'Rosemary & Peppermint Scalp Reset',
+          category: 'Clarifying & Scalp',
+          badgeText: 'Refreshing',
+          badgeClass: 'bg-success',
+          image: 'https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=600&q=80',
+          notes: 'Organic rosemary leaf, wild peppermint, eucalyptus & crushed green leaf',
+          bestFor: 'Oily roots, product buildup, or humid climates',
+          volume: '250 mL',
+          price: '₱440',
+          description: 'Invigorating weekly or bi-weekly scalp cleanse that lifts styling residue and excess sebum while leaving a cool, clean finish.'
+        },
+        {
+          id: 'tea-tree-willow',
+          name: 'Tea Tree & Willow Bark Balance Shampoo',
+          category: 'Clarifying & Scalp',
+          badgeText: 'Scalp Care',
+          badgeClass: 'bg-teal text-white',
+          image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80',
+          notes: 'Australian tea tree, white willow bark extract, hinoki & fresh citrus peel',
+          bestFor: 'Flaky or easily irritated scalps',
+          volume: '250 mL',
+          price: '₱475',
+          description: 'Formulated with soothing willow bark and tea tree to clarify congested pores and calm tightness along the hairline.'
+        },
+        {
+          id: 'rice-water-keratin',
+          name: 'Fermented Rice & Peptide Bond Shampoo',
+          category: 'Strengthening & Repair',
+          badgeText: 'Restorative',
+          badgeClass: 'bg-warning text-dark',
+          image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80',
+          notes: 'Fermented rice water, plant amino peptides, cedarwood & warm amber',
+          bestFor: 'Heat-styled, brittle, or breakage-prone strands',
+          volume: '300 mL',
+          price: '₱520',
+          description: 'Reinforces fragile hair fibers during washing to reduce snap and leave over-styled hair feeling stronger and smoother.'
+        },
+        {
+          id: 'argan-baobab-shield',
+          name: 'Baobab & Argan Resilience Shampoo',
+          category: 'Strengthening & Repair',
+          badgeText: 'Nourishing',
+          badgeClass: 'bg-dark',
+          image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=600&q=80',
+          notes: 'Cold-pressed baobab, argan kernel, sandalwood & toasted fig',
+          bestFor: 'Chemically treated or dull, stressed hair',
+          volume: '500 mL',
+          price: '₱680',
+          description: 'Generous salon-size formula enriched with baobab proteins and argan lipid care to revive luster and resilience.'
+        }
+      ];
+
+      const shampooGrid = document.getElementById('shampooGrid');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const productModalEl = document.getElementById('productModal');
+      const productModal = new bootstrap.Modal(productModalEl);
+
+      function renderShampoos(filterCategory = 'all') {
+        const filtered = filterCategory === 'all'
+          ? shampoos
+          : shampoos.filter((item) => item.category === filterCategory);
+
+        shampooGrid.innerHTML = filtered.map((item) => `
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 product-card">
+              <div class="p-3 d-flex flex-column h-100">
+                <div class="product-img-wrapper mb-3">
+                  <span class="badge badge-premium ${item.badgeClass} position-absolute top-0 start-0 m-3 z-3">
+                    ${item.badgeText}
+                  </span>
+                  <span class="badge bg-white text-dark position-absolute bottom-0 end-0 m-3 px-3 py-2 fw-bold shadow-sm z-3" style="font-size: 0.8rem;">
+                    ${item.volume}
+                  </span>
+                  <img src="${item.image}" alt="${item.name}">
+                </div>
+
+                <div class="small fw-bold mb-1 text-uppercase tracking-wider" style="color: var(--brand-accent); font-size: 0.75rem;">
+                  ${item.category}
+                </div>
+                <h3 class="h5 fw-bold mb-2 brand-font" style="color: var(--brand-primary);">${item.name}</h3>
+                <p class="text-secondary small mb-3" style="min-height: 42px;">${item.description}</p>
+
+                <div class="bg-light rounded-3 p-3 mb-3 small border border-light">
+                  <div class="fw-bold text-dark mb-1">
+                    <i class="bi bi-stars me-1" style="color: var(--brand-accent);"></i> Scent &amp; Key Notes
+                  </div>
+                  <div class="text-secondary text-truncate">${item.notes}</div>
+                </div>
+
+                <div class="mt-auto pt-3 border-top d-flex align-items-center justify-content-between gap-2">
+                  <div>
+                    <div class="text-muted" style="font-size: 0.7rem; text-transform: uppercase; font-weight: 700;">Price</div>
+                    <div class="price-tag">${item.price}</div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-2 fw-semibold quick-view-btn" data-id="${item.id}">
+                      Quick View
+                    </button>
+                    <button type="button" class="btn btn-sm btn-brand-primary rounded-pill px-3 py-2 fw-semibold inquire-item-btn" data-id="${item.id}">
+                      Inquire
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        attachCardListeners();
+      }
+
+      function attachCardListeners() {
+        document.querySelectorAll('.quick-view-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const product = shampoos.find((p) => p.id === btn.dataset.id);
+            if (product) openProductModal(product);
+          });
+        });
+
+        document.querySelectorAll('.inquire-item-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const product = shampoos.find((p) => p.id === btn.dataset.id);
+            if (product) confirmProductInquiry(product);
+          });
+        });
+      }
+
+      function openProductModal(product) {
+        document.getElementById('productModalLabel').textContent = product.name;
+        document.getElementById('modalCategoryBadge').textContent = product.category;
+        document.getElementById('modalImage').src = product.image;
+        document.getElementById('modalVolume').textContent = `Volume: ${product.volume}`;
+        document.getElementById('modalPrice').textContent = product.price;
+        document.getElementById('modalDescription').textContent = product.description;
+        document.getElementById('modalNotes').textContent = product.notes;
+        document.getElementById('modalBestFor').textContent = product.bestFor;
+
+        document.getElementById('modalOrderInquiryBtn').onclick = () => {
+          productModal.hide();
+          confirmProductInquiry(product);
+        };
+
+        productModal.show();
+      }
+
+      function confirmProductInquiry(product) {
+        Swal.fire({
+          title: 'Interested in this formulation?',
+          text: `Would you like to inquire about ${product.name} (${product.price})?`,
+          icon: 'question',
+          showCancelButton: true,
+          confirmButtonColor: '#0a5c53',
+          cancelButtonColor: '#64748b',
+          confirmButtonText: 'Yes, Inquire Now',
+          cancelButtonText: 'Browse More'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            const topicSelect = document.getElementById('inquiryTopic');
+            const messageArea = document.getElementById('messageBody');
+            topicSelect.value = "Shampoo Product Inquiry";
+            messageArea.value = `Hi Aurelia Botanicals! I would like to inquire about:
+  Product: ${product.name}
+  Volume: ${product.volume}
+  Price: ${product.price}
+
+  Please let me know about availability and ordering process. Thanks!`;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderShampoos(btn.dataset.filter);
+        });
+      });
+
+      document.getElementById('inquiryForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        Swal.fire({
+          title: 'Inquiry Sent!',
+          text: 'Thank you for contacting Aurelia Botanicals. We will get back to you shortly!',
+          icon: 'success',
+          confirmButtonColor: '#0a5c53'
+        });
+        e.target.reset();
+      });
+
+      renderShampoos('all');
+    </script>
+  </body>
+  </html>
